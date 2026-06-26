@@ -1,0 +1,36 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: lojinha-postgres
+
+    environment:
+      POSTGRES_DB: lojinha
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    image: app-spring
+    container_name: lojinha-api
+
+    depends_on:
+      - postgres
+
+    environment:
+        DB_URL: jdbc:postgresql://postgres:5432/lojinha
+        DB_USERNAME: admin
+        DB_PASSWORD: admin
+        JWT_SECRET: sua-chave-super-secreta
+
+    ports:
+      - "8081:8080"
+
+volumes:
+  postgres_data:
