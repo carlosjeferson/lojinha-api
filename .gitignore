@@ -13,7 +13,6 @@ logs/
 
 # Arquivos de ambiente
 .env
-.env.*
 
 # Arquivos de configuração locais
 application-local.properties
